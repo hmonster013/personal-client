@@ -12,7 +12,7 @@ Portfolio tĩnh. Vercel phục vụ trực tiếp thư mục [public](public/) t
 
 Tại thư mục này, chạy `python -m http.server 4183 --bind 127.0.0.1 --directory public` rồi mở [trang chủ](http://127.0.0.1:4183/) và [bài viết](http://127.0.0.1:4183/blogs/1/).
 
-Vercel tự động cập nhật [website](https://personal-client-gamma.vercel.app/) khi nhánh `main` của [hmonster013/personal-client](https://github.com/hmonster013/personal-client) có commit mới.
+Vercel tự động cập nhật [tranhuy.site](https://tranhuy.site/) khi nhánh `main` của [hmonster013/personal-client](https://github.com/hmonster013/personal-client) có commit mới.
 
 Sau khi xem thử trên máy, chạy các lệnh sau trên nhánh `main` và mô tả thay đổi trong lời nhắn commit.
 
