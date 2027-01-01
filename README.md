@@ -4,9 +4,10 @@ Portfolio tĩnh. Vercel phục vụ trực tiếp thư mục [public](public/) t
 
 ## Cập nhật
 
-- Sửa giới thiệu, dự án, kinh nghiệm và liên hệ trong [public/index.html](public/index.html).
+- Cập nhật giới thiệu, dự án, kinh nghiệm và liên hệ trong cả [bản Việt](public/vi/index.html) và [bản Anh](public/en/index.html).
 - Sửa giao diện trong [public/style.css](public/style.css), đặt hình và font trong [public/assets](public/assets/).
-- Mỗi bài viết có một thư mục `public/blogs/<id>/` chứa `index.html`. Thêm liên kết tại mục Writing trên trang chủ.
+- Mỗi bài có hai bản, ví dụ [bài Git tiếng Việt](public/vi/blogs/1/index.html) và [tiếng Anh](public/en/blogs/1/index.html). Khi thêm bài, cập nhật đường dẫn trong cả hai bản và liên kết từ mục Bài viết / Writing.
+- Các địa chỉ chung như `/` và `/blogs/1/` dùng [preferences.js](public/preferences.js) để chọn ngôn ngữ và giữ vị trí trong trang. Đường dẫn có `/vi/` hoặc `/en/` mở thẳng ngôn ngữ tương ứng. Trình duyệt lưu riêng các lựa chọn ngôn ngữ và giao diện.
 
 ## Xem thử và phát hành
 

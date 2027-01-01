@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cách viết commit message rõ ràng trong Git · Trần Phú Huy</title>
+  <meta name="description" content="Cách viết thông điệp commit ngắn gọn để đồng đội dễ xem lại thay đổi và theo dõi lịch sử Git.">
+  <link rel="canonical" href="https://tranhuy.site/vi/blogs/1/">
+  <link rel="alternate" hreflang="vi" href="https://tranhuy.site/vi/blogs/1/">
+  <link rel="alternate" hreflang="en" href="https://tranhuy.site/en/blogs/1/">
+  <link rel="alternate" hreflang="x-default" href="https://tranhuy.site/blogs/1/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cách viết commit message rõ ràng trong Git · Trần Phú Huy">
+  <meta property="og:description" content="Cách viết thông điệp commit ngắn gọn để đồng đội dễ xem lại thay đổi và theo dõi lịch sử Git.">
+  <meta property="og:url" content="https://tranhuy.site/vi/blogs/1/">
+  <meta property="og:image" content="https://tranhuy.site/assets/git.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/mark.png">
+  <meta name="theme-color" content="#faf7ef">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/preferences.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body id="top" class="article-page">
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/vi/" aria-label="Trang chủ DE013">DE013</a>
+      <a class="back" href="/vi/#writing">←<span> Bài viết</span></a>
+      <div class="preferences">
+        <a class="language" href="/en/blogs/1/" hreflang="en" lang="en" aria-label="Switch to English">
+          <span class="vi">VI</span> / <span class="en">EN</span>
+        </a>
+        <button class="theme" type="button" aria-label="Giao diện tối" aria-pressed="false" hidden></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="reading" id="main">
+    <article>
+      <p class="label">Bài viết</p>
+      <h1>Cách viết commit message rõ ràng trong Git</h1>
+      <p class="byline">Trần Phú Huy · <time datetime="2025-07-09">09/07/2025</time></p>
+      <img src="/assets/git.webp" width="1424" height="800" alt="Tranh vui về những lời mô tả commit ngắn dần khi đêm xuống">
+      <p>Khi dùng Git để quản lý mã nguồn, mỗi lần lưu lại một nhóm thay đổi, chúng ta tạo một commit và viết lời mô tả cho commit đó. Lời mô tả này giúp người đọc hình dung những gì đã thay đổi.</p>
+      <p>Trong bài viết này, mình sẽ chia sẻ cách viết commit message để lịch sử Git dễ đọc hơn và mọi người trong nhóm có thể phối hợp với nhau tốt hơn.</p>
+
+      <h2 id="why">Vì sao nên viết commit message rõ ràng?</h2>
+      <blockquote>
+        <p>Một commit tốt cho thấy lập trình viên có biết cách cộng tác với người khác hay không. (Peter Hutterer, Linux)</p>
+      </blockquote>
+      <p>Như Peter Hutterer đã nói, bên cạnh việc viết mã dễ đọc, một lập trình viên chuyên nghiệp cũng cần chú ý đến cách mô tả commit. Một lời mô tả rõ ràng có hai lợi ích.</p>
+      <ul>
+        <li>Giúp người duyệt mã dễ hiểu những thay đổi trong mã nguồn.</li>
+        <li>Giúp cả nhóm dễ tra cứu các thay đổi trước đây.</li>
+      </ul>
+
+      <h2 id="how">Cách viết một commit message tốt</h2>
+      <h3 id="simple">Commit đơn giản</h3>
+      <p>Với những thay đổi nhỏ trong mã nguồn, bạn có thể dùng mẫu sau.</p>
+      <pre><code>git commit -m "[&lt;Task ID&gt;] &lt;Commit type&gt;: message"</code></pre>
+    </article>
+  </main>
+  <footer>
+    <a href="/vi/#writing">← Quay lại mục Bài viết</a>
+    <a href="#top">Lên đầu trang ↑</a>
+  </footer>
+</body>
+</html>
