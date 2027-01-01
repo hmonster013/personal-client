@@ -23,4 +23,4 @@ git commit -m "Cập nhật nội dung portfolio"
 git push
 ```
 
-Analytics chỉ chạy trên các tên miền công khai trong [public/analytics.js](public/analytics.js). Font [Inter](public/assets/inter-license.txt) được lưu cùng trang.
+Font [Inter](public/assets/inter-license.txt) được lưu cùng trang.
