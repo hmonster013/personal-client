@@ -12,6 +12,15 @@ Portfolio tĩnh. Vercel phục vụ trực tiếp thư mục [public](public/) t
 
 Tại thư mục này, chạy `python -m http.server 4183 --bind 127.0.0.1 --directory public` rồi mở [trang chủ](http://127.0.0.1:4183/) và [bài viết](http://127.0.0.1:4183/blogs/1/).
 
-Vercel triển khai từ nhánh `main` của [hmonster013/personal-client](https://github.com/hmonster013/personal-client). Kiểm tra `git remote -v` trước khi đẩy. Thử thay đổi trên một nhánh riêng, kiểm tra bản Preview rồi hợp nhất vào `main`.
+Vercel tự động cập nhật [website](https://personal-client-gamma.vercel.app/) khi nhánh `main` của [hmonster013/personal-client](https://github.com/hmonster013/personal-client) có commit mới.
+
+Sau khi xem thử trên máy, chạy các lệnh sau trên nhánh `main` và mô tả thay đổi trong lời nhắn commit.
+
+```sh
+git add public
+git diff --cached
+git commit -m "Cập nhật nội dung portfolio"
+git push
+```
 
 Analytics chỉ chạy trên các tên miền công khai trong [public/analytics.js](public/analytics.js). Font [Inter](public/assets/inter-license.txt) được lưu cùng trang.
