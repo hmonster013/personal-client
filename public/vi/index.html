@@ -15,12 +15,13 @@
   <meta property="og:url" content="https://tranhuy.site/vi/">
   <meta property="og:image" content="https://tranhuy.site/assets/portfolio-vi.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/mark.png">
+  <link rel="icon" type="image/png" href="/assets/vietnam.png">
   <meta name="theme-color" content="#fff9ee">
   <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/preferences.js"></script>
   <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/lake.js"></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Đến nội dung chính</a>
@@ -43,6 +44,18 @@
 
   <main id="main">
     <section class="hero" id="about" aria-labelledby="name">
+      <div class="lake" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 620px)" srcset="/assets/lake-mobile-day.webp">
+          <img src="/assets/lake-day.webp" alt="">
+        </picture>
+        <div class="night">
+          <picture>
+            <source media="(max-width: 620px)" srcset="/assets/lake-mobile-night.webp">
+            <img src="/assets/lake-night.webp" alt="">
+          </picture>
+        </div>
+      </div>
       <h1 id="name">Trần Phú Huy<span class="period" aria-hidden="true"></span></h1>
       <p>Lập trình viên full-stack tại Hà Nội.</p>
       <div class="actions">
