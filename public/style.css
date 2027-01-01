@@ -22,12 +22,13 @@
 :root {
   color-scheme: light;
   --night: 0%;
-  /* Flip the foreground near dusk, even if the reader reverses the transition. */
-  --contrast: clamp(0%, (var(--night) - 51%) * 100, 100%);
+  /* Keep the foreground change close to dusk, including when reversing mid-fade. */
+  --contrast: clamp(0%, (var(--night) - 49%) * 1000, 100%);
   --paper: color-mix(in srgb, #faf7ef, #0d192b var(--night));
   --sky: color-mix(in srgb, #fff9ee, #0b1528 var(--night));
   --ink: color-mix(in srgb, #22201d, #fff6e6 var(--contrast));
-  --muted: color-mix(in srgb, #5d5750, #b9c5d5 var(--contrast));
+  --secondary: color-mix(in srgb, #5d5750, #b9c5d5 var(--contrast));
+  --muted: color-mix(in srgb, var(--secondary), var(--ink) min(var(--night) * 1.6, (100% - var(--night)) * 1.6));
   --line: color-mix(in srgb, #d9d2c6, #32415a var(--night));
   --accent: color-mix(in srgb, #eb4a24, #ffc36c var(--night));
   --hover: color-mix(in srgb, #ac3416, #ffd08c var(--contrast));
@@ -168,6 +169,7 @@ nav a, .actions a, .social a, .back { padding-block: 10px; }
 nav .arrow::after { margin-left: .32em; }
 .preferences { font-size: clamp(.9rem, 1.28vw, 1rem); }
 .language {
+  position: relative;
   min-height: 44px;
   gap: .38em;
   font-weight: 460;
@@ -193,32 +195,41 @@ nav .arrow::after { margin-left: .32em; }
   font: inherit;
 }
 
-.theme::before {
+:root[data-theme] .language::after {
   content: "";
   position: absolute;
   height: 1.25em;
   border-left: 1px solid currentColor;
   opacity: .26;
-  left: -.45em;
+  right: -.8em;
   top: calc(50% - .625em);
 }
 
-.theme::after {
+.theme::before, .theme::after {
   content: "";
-  display: block;
+  position: absolute;
+  inset: 0;
   margin: auto;
   width: 1.26em;
   aspect-ratio: 1;
   border-radius: 50%;
+}
+
+.theme::before {
   background: currentColor;
   mask: radial-gradient(circle at 76% 25%, transparent 48%, black 51%);
 }
 
-.theme[aria-pressed="true"]::after {
+.theme::after {
   width: 1.46em;
   background: radial-gradient(circle, currentColor 33%, transparent 35%),
               repeating-conic-gradient(currentColor 0deg 10deg, transparent 10deg 45deg);
   mask: radial-gradient(circle, black 34%, transparent 36% 47%, black 49%);
+}
+
+:root[data-theme="light"] .theme::after, :root[data-theme="dark"] .theme::before {
+  transform: scale(.35) rotate(-80deg);
+  opacity: 0;
 }
 
 /* Keep the skyline below the text even when the reader enlarges the font. */
@@ -236,6 +247,9 @@ nav .arrow::after { margin-left: .32em; }
 
 /* Both paintings share the same shoreline. Anchor them together below the copy. */
 .lake {
+  --orb-x: 34.2%;
+  --orb-y: 63.1%;
+  --halo-size: 33%;
   position: absolute;
   z-index: -1;
   bottom: 0;
@@ -250,6 +264,22 @@ nav .arrow::after { margin-left: .32em; }
 .lake img, .lake canvas { width: 100%; display: block; }
 .lake canvas { position: absolute; left: 0; bottom: 0; }
 
+/* The sun and moon occupy the same circle in the two paintings. */
+.lake::before, .night::before {
+  content: "";
+  position: absolute;
+  left: var(--orb-x);
+  top: var(--orb-y);
+  width: var(--halo-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #ffea99a6, #ffae4366 27%, #ff9b293d 32%, #ffb22b22 47%, transparent 70%);
+}
+
+.night::before {
+  background: radial-gradient(circle at 50% 46%, #fffdebba, #fff5cd66 24%, #ffde883d 29%, #ffd37315 44%, transparent 63%);
+}
+
 .night {
   position: absolute;
   z-index: 1;
@@ -257,8 +287,26 @@ nav .arrow::after { margin-left: .32em; }
   background: #0b1528;
 }
 
-.night, .lake::after { opacity: 0; }
-:root[data-theme="dark"] .night, :root[data-theme="dark"] .lake::after { opacity: 1; }
+.night, .lake::after, .lamps { opacity: 0; }
+:root[data-theme="dark"] .night, :root[data-theme="dark"] .lake::after, :root[data-theme="dark"] .lamps { opacity: 1; }
+.lamps { z-index: 1; }
+
+.starlight {
+  position: absolute;
+  width: clamp(2px, .16vw, 4px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff9e6;
+  box-shadow: 0 0 3px 1px #ffd98b99, 0 0 11px 3px #ffcf783d;
+  opacity: .4;
+  transform: translate(-50%, -50%);
+}
+
+/* Let daylight linger on the lake, fading out fully before the day canvas sleeps. */
+.lake > .water {
+  z-index: 2;
+  opacity: calc((84% - var(--night)) / .84);
+}
 
 h1, h2, h3, h4 {
   font-weight: 650;
@@ -305,6 +353,7 @@ h1, h2, h3, h4 {
 .actions .button {
   background: var(--ink);
   color: var(--sky);
+  color: color-mix(in srgb, #fff9ee, #0b1528 var(--contrast));
   border-radius: 2rem;
   padding: .72em 1.25em;
 }
@@ -501,7 +550,12 @@ pre {
     padding-bottom: calc(var(--scene-height) * .48);
   }
 
-  .lake { aspect-ratio: 1036 / 1400; }
+  .lake {
+    aspect-ratio: 1036 / 1400;
+    --orb-x: 30%;
+    --orb-y: 68.1%;
+    --halo-size: 69%;
+  }
   .hero p { font-size: max(1rem, 4vw); margin-top: 3.3vw; }
 }
 
@@ -538,27 +592,67 @@ pre {
 
 @media (prefers-reduced-motion: no-preference) {
   html {
-    --fade: 1.1s ease-in-out;
+    --fade: 1.55s cubic-bezier(.4, 0, .32, 1);
     scroll-behavior: smooth;
     transition: --night var(--fade);
   }
 
-  /* A warm band of dusk shows through while the night sky fades in. */
-  .night, .lake::after { transition: opacity var(--fade); }
+  .night { transition: opacity var(--fade); }
+  /* The sky warms before nightfall and holds its colour through sunrise. */
   .lake::after {
     content: "";
     position: absolute;
-    inset: 32% 0 20%;
-    background: linear-gradient(transparent, #e36c83 46%, #ff9048 68%, transparent);
+    inset: 0 0 22%;
+    background: linear-gradient(transparent, #8199ec89 14%, #c895e37a 31%, #d677b3a4 55%, #ff807bc9 72%, #ff9c50b0 85%, transparent);
+    transition: opacity 1.45s cubic-bezier(.64, 0, .6, .5);
+  }
+  :root[data-theme="dark"] .lake::after { transition: opacity .95s ease-out; }
+  .lamps { transition: opacity .75s ease-out; }
+  :root[data-theme="dark"] .lamps { transition: opacity 1.25s ease-in-out .25s; }
+  .lake::before, .night::before {
+    animation: radiance 4.5s ease-in-out infinite alternate paused;
+  }
+  .starlight { animation: twinkle 3.4s ease-in-out infinite alternate paused; }
+  .lake.playing::before, .lake.playing .night::before, .lake.playing .starlight {
+    animation-play-state: running;
   }
   header::before { transition: opacity .2s; }
   a:hover, button:hover { transition: color .2s, background-color .2s; }
-  .theme::after { transition: transform .65s ease; }
-  .theme[aria-pressed="true"]::after { transform: rotate(90deg); }
+  .theme::before, .theme::after { transition: transform .75s ease, opacity .52s ease; }
   .arrow::after { transition: transform .2s; }
   .arrow:hover::after { transform: translate(2px, -2px); }
 }
 
+/* The edge of the light passes over the lettering as the sky changes. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) and (color: color-mix(in srgb, black, white)) {
+    .hero h1 {
+      --edge: calc(50% + (var(--night) - 49%) * 3);
+      /* Give the clipped gradient space for Vietnamese accents and descenders. */
+      padding-block: .05em;
+      margin-block: -.05em;
+      background: var(--ink) linear-gradient(105deg,
+        #fff6e6 calc(var(--edge) - 18%),
+        #ffe8ab calc(var(--edge) - 8%),
+        #ffb94d calc(var(--edge) - 3%),
+        #6e391c calc(var(--edge) + 3%),
+        #22201d calc(var(--edge) + 15%));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+@keyframes radiance {
+  from { opacity: .6; }
+  to { opacity: 1; }
+}
+
+@keyframes twinkle {
+  from { opacity: .05; }
+  to { opacity: .92; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .lake canvas { display: none; }
+  .lake canvas:not(.lamps) { display: none; }
 }
