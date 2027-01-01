@@ -45,9 +45,15 @@ function readingAnchor() {
   }
 
   let anchor = '';
-  const sections = document.querySelectorAll('main section[id], article :is(h2, h3)[id], footer[id]');
+  const readingLine = top + Math.min(96, innerHeight * 0.25);
+  let lastTop = -Infinity;
+  const sections = document.querySelectorAll('main :is(section, article, h2, h3)[id], #education, footer[id]');
   for (const section of sections) {
-    if (section.getBoundingClientRect().top > top + innerHeight * 0.25) break;
+    const y = section.getBoundingClientRect().top;
+    if (y > readingLine) break;
+    // Cards on the same row share a reading position. Use the first one.
+    if (y <= lastTop) continue;
+    lastTop = y;
     anchor = '#' + section.id;
   }
   return anchor;

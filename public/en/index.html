@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trần Phú Huy · Full-stack Developer</title>
-  <meta name="description" content="I'm Huy, a full-stack developer in Hanoi. Explore my work on lab management software, game analytics and web applications.">
+  <meta name="description" content="I'm Huy, a full-stack developer in Hanoi. My projects include lab management software, an e-commerce backend and a job board for students.">
   <link rel="canonical" href="https://tranhuy.site/en/">
   <link rel="alternate" hreflang="vi" href="https://tranhuy.site/vi/">
   <link rel="alternate" hreflang="en" href="https://tranhuy.site/en/">
   <link rel="alternate" hreflang="x-default" href="https://tranhuy.site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trần Phú Huy · Full-stack Developer">
-  <meta property="og:description" content="I'm Huy, a full-stack developer in Hanoi. Explore my work on lab management software, game analytics and web applications.">
+  <meta property="og:description" content="I'm Huy, a full-stack developer in Hanoi. My projects include lab management software, an e-commerce backend and a job board for students.">
   <meta property="og:url" content="https://tranhuy.site/en/">
   <meta property="og:image" content="https://tranhuy.site/assets/portfolio.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -68,57 +68,72 @@
     <section id="projects">
       <div class="heading">
         <h2>Selected projects</h2>
-        <a class="arrow" href="https://github.com/hmonster013?tab=repositories">All projects</a>
+        <a class="arrow" href="https://github.com/hmonster013?tab=repositories">View GitHub</a>
       </div>
-      <a class="project arrow" href="https://github.com/hmonster013/findjob_api">
-        <h3>UTTJob</h3>
-        <p>A job board for UTT students</p>
-        <span>Django / Angular</span>
-      </a>
-      <a class="project arrow" href="https://github.com/hmonster013/ecommerce-microservice">
-        <h3>E-commerce platform</h3>
-        <p>Services for carts, orders and payments</p>
-        <span>Spring Boot / Kafka</span>
-      </a>
-      <a class="project arrow" href="https://github.com/hmonster013/personal-client">
-        <h3>Personal portfolio</h3>
-        <p>This website, published directly from Git</p>
-        <span>HTML / CSS / JS</span>
-      </a>
+      <div class="project-list">
+        <article id="uttjob">
+          <img src="/assets/project-uttjob.webp" width="800" height="450" fetchpriority="low" alt="">
+          <h3>UTTJob</h3>
+          <p>For my graduation project, I built a site where UTT students can find part-time work, submit a CV and chat with employers.</p>
+          <p class="tools">Angular / Django / PostgreSQL</p>
+          <div class="sources">
+            <a class="project arrow" href="https://github.com/hmonster013/findjob_api" aria-label="Backend for UTTJob on GitHub">Backend</a>
+            <a class="arrow" href="https://github.com/hmonster013/findjob_angular" aria-label="Frontend for UTTJob on GitHub">Frontend</a>
+          </div>
+        </article>
+        <article id="checkout">
+          <img src="/assets/project-checkout.webp" width="800" height="450" fetchpriority="low" alt="">
+          <h3>E-commerce backend</h3>
+          <p>At checkout, the backend reserves stock for each order. If the payment window expires, it cancels the order and releases the stock.</p>
+          <p class="tools">Spring Boot / Kafka / Stripe</p>
+          <div class="sources">
+            <a class="project arrow" href="https://github.com/hmonster013/ecommerce-microservice" aria-label="Source code for the e-commerce backend on GitHub">Source code</a>
+          </div>
+        </article>
+        <article id="portfolio">
+          <img src="/assets/project-portfolio.webp" width="800" height="450" fetchpriority="low" alt="">
+          <h3>tranhuy.site</h3>
+          <p>I rebuilt my Angular and Django portfolio as a bilingual static site. I used Canvas to animate the ripples and lights on Hoan Kiem Lake.</p>
+          <p class="tools">HTML / CSS / JavaScript</p>
+          <div class="sources">
+            <a class="project arrow" href="https://github.com/hmonster013/personal-client" aria-label="Source code for tranhuy.site on GitHub">Source code</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="experience">
       <h2>Experience</h2>
-      <article class="job">
+      <article class="job" id="irdop">
         <div>
-          <h3>iRDOP</h3>
-          <p class="dates">Jan 2026 – Jun 2026</p>
+          <h3>IRDOP</h3>
+          <p class="dates"><time datetime="2026-01">Jan 2026</time> – <time datetime="2026-06">Jun 2026</time></p>
         </div>
         <div>
           <h4>Full-stack Web Developer</h4>
-          <p>I built software for an ISO 17025 lab, from sample intake and technician assignments to the final review of test results. I also integrated digital signatures for quotes and reports.</p>
+          <p>I built lab software to manage sample intake, assign technicians and review test results under ISO/IEC 17025. I integrated Viettel MySign so staff could digitally sign batches of quotes and test reports.</p>
           <p class="tools">NestJS / Next.js / PostgreSQL / Java</p>
         </div>
       </article>
-      <article class="job">
+      <article class="job" id="ekgis">
         <div>
-          <h3>EKGIS</h3>
-          <p class="dates">Jul 2025 – Aug 2025</p>
+          <h3>eKGIS</h3>
+          <p class="dates"><time datetime="2025-07">Jul 2025</time> – <time datetime="2025-08">Aug 2025</time></p>
         </div>
         <div>
           <h4>Data Engineer</h4>
-          <p>I collected web data with crawlers and worked on star and snowflake schemas for a data warehouse.</p>
-          <p class="tools">Python / Pyspider / Apache Nutch</p>
+          <p>I built web crawlers and worked with star and snowflake schemas to organize data in a warehouse.</p>
+          <p class="tools">Python / Pyspider / Apache Nutch / OpenSearchServer</p>
         </div>
       </article>
-      <article class="job">
+      <article class="job" id="funtap">
         <div>
           <h3>Funtap</h3>
-          <p class="dates">Oct 2024 – Feb 2025</p>
+          <p class="dates"><time datetime="2024-10">Oct 2024</time> – <time datetime="2025-02">Feb 2025</time></p>
         </div>
         <div>
           <h4>Full-stack Web Developer Intern</h4>
-          <p>I built dashboards for player retention, revenue and tournament rankings. I also wrote a Telegram bot that alerted the team when transactions failed.</p>
+          <p>I built a game admin dashboard to track revenue, player retention and tournament rankings. I also wrote a Telegram bot to alert the operations team when a deposit or withdrawal failed.</p>
           <p class="tools">Spring Boot / Angular / Chart.js / Redis</p>
         </div>
       </article>
@@ -128,24 +143,27 @@
       <div>
         <h2>Skills</h2>
         <dl>
-          <dt>Web</dt>
-          <dd>TypeScript, JavaScript, Angular, Next.js, HTML, CSS</dd>
           <dt>Backend</dt>
-          <dd>Java, Spring Boot, NestJS, Python, Django</dd>
-          <dt>Data</dt>
-          <dd>PostgreSQL, Redis, Kafka, Spark, Hadoop, Airflow, web scraping</dd>
+          <dd>Java&nbsp;(Spring Boot), TypeScript&nbsp;(NestJS), Python&nbsp;(Django)</dd>
+          <dt>Frontend</dt>
+          <dd>Angular, Next.js, JavaScript, HTML, CSS</dd>
+          <dt>Databases</dt>
+          <dd>PostgreSQL, Redis</dd>
+          <dt>Data processing</dt>
+          <dd>Kafka, Spark, Hadoop, Airflow</dd>
           <dt>Tools</dt>
           <dd>Docker, Linux, AWS, GitHub, GitLab</dd>
         </dl>
       </div>
-      <div>
+      <div id="education">
         <h2>Education</h2>
-        <h3>Information Systems</h3>
-        <p>University of Transport Technology</p>
+        <h3>Engineering degree in Information Systems</h3>
+        <p>University of Transport Technology (UTT)</p>
         <p class="dates">2021 – 2025</p>
+        <h3>HackerRank certificates</h3>
         <ul>
-          <li><a class="arrow" href="https://www.hackerrank.com/certificates/52f083f58dea">HackerRank · SQL (Advanced)</a></li>
-          <li><a class="arrow" href="https://www.hackerrank.com/certificates/44f0e5dbbcc9">HackerRank · Python (Basic)</a></li>
+          <li><a class="arrow" href="https://www.hackerrank.com/certificates/52f083f58dea">SQL (Advanced)</a></li>
+          <li><a class="arrow" href="https://www.hackerrank.com/certificates/44f0e5dbbcc9">Python (Basic)</a></li>
         </ul>
       </div>
     </section>
@@ -153,7 +171,10 @@
     <section id="writing">
       <h2>Writing</h2>
       <a class="post arrow" href="/en/blogs/1/">
-        <h3>Perfect Git commit message</h3>
+        <div>
+          <h3>How to write clear Git commit messages</h3>
+          <p>A one-line template for the task ID, change type and a short summary.</p>
+        </div>
         <time datetime="2025-07-09">9 Jul 2025</time>
       </a>
     </section>

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trần Phú Huy · Lập trình viên full-stack</title>
-  <meta name="description" content="Mình là Huy, lập trình viên full-stack tại Hà Nội. Xem các dự án, kinh nghiệm làm việc và bài viết của mình.">
+  <meta name="description" content="Mình là Huy, lập trình viên full-stack tại Hà Nội. Mình phát triển phần mềm quản lý phòng thử nghiệm, hệ thống đặt hàng và ứng dụng tìm việc cho sinh viên.">
   <link rel="canonical" href="https://tranhuy.site/vi/">
   <link rel="alternate" hreflang="vi" href="https://tranhuy.site/vi/">
   <link rel="alternate" hreflang="en" href="https://tranhuy.site/en/">
   <link rel="alternate" hreflang="x-default" href="https://tranhuy.site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trần Phú Huy · Lập trình viên full-stack">
-  <meta property="og:description" content="Mình là Huy, lập trình viên full-stack tại Hà Nội. Xem các dự án, kinh nghiệm làm việc và bài viết của mình.">
+  <meta property="og:description" content="Mình là Huy, lập trình viên full-stack tại Hà Nội. Mình phát triển phần mềm quản lý phòng thử nghiệm, hệ thống đặt hàng và ứng dụng tìm việc cho sinh viên.">
   <meta property="og:url" content="https://tranhuy.site/vi/">
   <meta property="og:image" content="https://tranhuy.site/assets/portfolio-vi.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -68,57 +68,72 @@
     <section id="projects">
       <div class="heading">
         <h2>Dự án tiêu biểu</h2>
-        <a class="arrow" href="https://github.com/hmonster013?tab=repositories">Tất cả dự án</a>
+        <a class="arrow" href="https://github.com/hmonster013?tab=repositories">Xem GitHub</a>
       </div>
-      <a class="project arrow" href="https://github.com/hmonster013/findjob_api">
-        <h3>UTTJob</h3>
-        <p>Trang tìm việc cho sinh viên UTT</p>
-        <span>Django / Angular</span>
-      </a>
-      <a class="project arrow" href="https://github.com/hmonster013/ecommerce-microservice">
-        <h3>Nền tảng thương mại điện tử</h3>
-        <p>Các dịch vụ giỏ hàng, đặt hàng và thanh toán</p>
-        <span>Spring Boot / Kafka</span>
-      </a>
-      <a class="project arrow" href="https://github.com/hmonster013/personal-client">
-        <h3>Website cá nhân</h3>
-        <p>Trang bạn đang xem, triển khai trực tiếp từ Git</p>
-        <span>HTML / CSS / JS</span>
-      </a>
+      <div class="project-list">
+        <article id="uttjob">
+          <img src="/assets/project-uttjob.webp" width="800" height="450" fetchpriority="low" alt="">
+          <h3>UTTJob</h3>
+          <p>Đồ án tốt nghiệp của mình giúp sinh viên UTT tìm việc làm thêm, gửi CV và nhắn tin trực tiếp với nhà tuyển dụng.</p>
+          <p class="tools">Angular / Django / PostgreSQL</p>
+          <div class="sources">
+            <a class="project arrow" href="https://github.com/hmonster013/findjob_api" aria-label="Backend của UTTJob trên GitHub">Backend</a>
+            <a class="arrow" href="https://github.com/hmonster013/findjob_angular" aria-label="Frontend của UTTJob trên GitHub">Frontend</a>
+          </div>
+        </article>
+        <article id="checkout">
+          <img src="/assets/project-checkout.webp" width="800" height="450" fetchpriority="low" alt="">
+          <h3>Backend thương mại điện tử</h3>
+          <p>Hệ thống tạm giữ hàng trong lúc chờ thanh toán. Khi quá hạn, đơn tự hủy và hàng có thể bán cho khách khác.</p>
+          <p class="tools">Spring Boot / Kafka / Stripe</p>
+          <div class="sources">
+            <a class="project arrow" href="https://github.com/hmonster013/ecommerce-microservice" aria-label="Mã nguồn hệ thống thương mại điện tử trên GitHub">Mã nguồn</a>
+          </div>
+        </article>
+        <article id="portfolio">
+          <img src="/assets/project-portfolio.webp" width="800" height="450" fetchpriority="low" alt="">
+          <h3>tranhuy.site</h3>
+          <p>Mình chuyển trang cá nhân từ Angular và Django sang web tĩnh song ngữ, dùng Canvas để vẽ gợn nước và ánh đèn Hồ Gươm.</p>
+          <p class="tools">HTML / CSS / JavaScript</p>
+          <div class="sources">
+            <a class="project arrow" href="https://github.com/hmonster013/personal-client" aria-label="Mã nguồn của tranhuy.site trên GitHub">Mã nguồn</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="experience">
       <h2>Kinh nghiệm</h2>
-      <article class="job">
+      <article class="job" id="irdop">
         <div>
-          <h3>iRDOP</h3>
-          <p class="dates">01/2026 – 06/2026</p>
+          <h3>IRDOP</h3>
+          <p class="dates"><time datetime="2026-01">01/2026</time> – <time datetime="2026-06">06/2026</time></p>
         </div>
         <div>
           <h4>Lập trình viên web full-stack</h4>
-          <p>Mình phát triển phần mềm cho phòng thử nghiệm theo tiêu chuẩn ISO 17025, từ tiếp nhận mẫu, phân công kỹ thuật viên đến duyệt kết quả thử nghiệm. Mình cũng tích hợp chữ ký số cho báo giá và báo cáo.</p>
+          <p>Mình xây dựng phần mềm giúp phòng thử nghiệm tiếp nhận mẫu, phân công kỹ thuật viên và duyệt kết quả theo quy trình ISO/IEC 17025. Mình tích hợp MySign của Viettel để ký số hàng loạt báo giá và phiếu kết quả thử nghiệm.</p>
           <p class="tools">NestJS / Next.js / PostgreSQL / Java</p>
         </div>
       </article>
-      <article class="job">
+      <article class="job" id="ekgis">
         <div>
-          <h3>EKGIS</h3>
-          <p class="dates">07/2025 – 08/2025</p>
+          <h3>eKGIS</h3>
+          <p class="dates"><time datetime="2025-07">07/2025</time> – <time datetime="2025-08">08/2025</time></p>
         </div>
         <div>
           <h4>Kỹ sư dữ liệu</h4>
-          <p>Mình thu thập dữ liệu từ các trang web và làm việc với lược đồ hình sao và bông tuyết trong kho dữ liệu.</p>
-          <p class="tools">Python / Pyspider / Apache Nutch</p>
+          <p>Mình viết chương trình thu thập dữ liệu từ các trang web và tổ chức dữ liệu trong kho theo lược đồ hình sao và lược đồ bông tuyết.</p>
+          <p class="tools">Python / Pyspider / Apache Nutch / OpenSearchServer</p>
         </div>
       </article>
-      <article class="job">
+      <article class="job" id="funtap">
         <div>
           <h3>Funtap</h3>
-          <p class="dates">10/2024 – 02/2025</p>
+          <p class="dates"><time datetime="2024-10">10/2024</time> – <time datetime="2025-02">02/2025</time></p>
         </div>
         <div>
           <h4>Thực tập sinh lập trình web full-stack</h4>
-          <p>Mình xây dựng bảng theo dõi tỷ lệ người chơi quay lại, doanh thu và thứ hạng trong các giải đấu. Mình cũng viết bot Telegram để báo cho cả nhóm khi có giao dịch thất bại.</p>
+          <p>Mình phát triển trang quản trị game để theo dõi doanh thu, tỷ lệ người chơi quay lại và thứ hạng giải đấu. Mình cũng viết bot Telegram để báo cho đội vận hành khi có giao dịch nạp hoặc rút tiền thất bại.</p>
           <p class="tools">Spring Boot / Angular / Chart.js / Redis</p>
         </div>
       </article>
@@ -128,24 +143,27 @@
       <div>
         <h2>Kỹ năng</h2>
         <dl>
-          <dt>Web</dt>
-          <dd>TypeScript, JavaScript, Angular, Next.js, HTML, CSS</dd>
           <dt>Backend</dt>
-          <dd>Java, Spring Boot, NestJS, Python, Django</dd>
-          <dt>Dữ liệu</dt>
-          <dd>PostgreSQL, Redis, Kafka, Spark, Hadoop, Airflow, thu thập dữ liệu web</dd>
+          <dd>Java&nbsp;(Spring Boot), TypeScript&nbsp;(NestJS), Python&nbsp;(Django)</dd>
+          <dt>Frontend</dt>
+          <dd>Angular, Next.js, JavaScript, HTML, CSS</dd>
+          <dt>Cơ sở dữ liệu</dt>
+          <dd>PostgreSQL, Redis</dd>
+          <dt>Xử lý dữ liệu</dt>
+          <dd>Kafka, Spark, Hadoop, Airflow</dd>
           <dt>Công cụ</dt>
           <dd>Docker, Linux, AWS, GitHub, GitLab</dd>
         </dl>
       </div>
-      <div>
+      <div id="education">
         <h2>Học vấn</h2>
-        <h3>Hệ thống thông tin</h3>
-        <p>Trường Đại học Công nghệ Giao thông Vận tải</p>
+        <h3>Kỹ sư Hệ thống thông tin</h3>
+        <p>Trường Đại học Công nghệ Giao thông Vận tải (UTT)</p>
         <p class="dates">2021 – 2025</p>
+        <h3>Chứng chỉ HackerRank</h3>
         <ul>
-          <li><a class="arrow" href="https://www.hackerrank.com/certificates/52f083f58dea">HackerRank · SQL (Nâng cao)</a></li>
-          <li><a class="arrow" href="https://www.hackerrank.com/certificates/44f0e5dbbcc9">HackerRank · Python (Cơ bản)</a></li>
+          <li><a class="arrow" href="https://www.hackerrank.com/certificates/52f083f58dea">SQL (Nâng cao)</a></li>
+          <li><a class="arrow" href="https://www.hackerrank.com/certificates/44f0e5dbbcc9">Python (Cơ bản)</a></li>
         </ul>
       </div>
     </section>
@@ -153,7 +171,10 @@
     <section id="writing">
       <h2>Bài viết</h2>
       <a class="post arrow" href="/vi/blogs/1/">
-        <h3>Cách viết commit message rõ ràng trong Git</h3>
+        <div>
+          <h3>Cách viết commit message rõ ràng trong Git</h3>
+          <p>Một mẫu commit gói gọn mã công việc, loại thay đổi và mô tả trong một dòng.</p>
+        </div>
         <time datetime="2025-07-09">09/07/2025</time>
       </a>
     </section>
