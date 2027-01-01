@@ -273,6 +273,8 @@ nav .arrow::after { margin-left: .32em; }
   width: var(--halo-size);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
+  /* Brighten at twilight, then let the large glow settle between changes. */
+  opacity: calc(80% + min(var(--night), 100% - var(--night)) * .4);
   background: radial-gradient(circle, #ffea99a6, #ffae4366 27%, #ff9b293d 32%, #ffb22b22 47%, transparent 70%);
 }
 
@@ -609,13 +611,8 @@ pre {
   :root[data-theme="dark"] .lake::after { transition: opacity .95s ease-out; }
   .lamps { transition: opacity .75s ease-out; }
   :root[data-theme="dark"] .lamps { transition: opacity 1.25s ease-in-out .25s; }
-  .lake::before, .night::before {
-    animation: radiance 4.5s ease-in-out infinite alternate paused;
-  }
   .starlight { animation: twinkle 3.4s ease-in-out infinite alternate paused; }
-  .lake.playing::before, .lake.playing .night::before, .lake.playing .starlight {
-    animation-play-state: running;
-  }
+  :root[data-theme="dark"] .lake.playing .starlight { animation-play-state: running; }
   header::before { transition: opacity .2s; }
   a:hover, button:hover { transition: color .2s, background-color .2s; }
   .theme::before, .theme::after { transition: transform .75s ease, opacity .52s ease; }
@@ -641,11 +638,6 @@ pre {
       color: transparent;
     }
   }
-}
-
-@keyframes radiance {
-  from { opacity: .6; }
-  to { opacity: 1; }
 }
 
 @keyframes twinkle {
